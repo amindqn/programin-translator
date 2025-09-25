@@ -1,16 +1,25 @@
 import * as yup from 'yup';
 
-export const translationFormSchema = yup.object({
-  sourceLanguage: yup.string().required('زبان مبدا را انتخاب کنید.'),
-  targetLanguage: yup
-    .string()
-    .required('زبان مقصد را انتخاب کنید.')
-    .notOneOf([yup.ref('sourceLanguage')], 'زبان مقصد باید با زبان مبدا متفاوت باشد.'),
-  sourceCode: yup
-    .string()
-    .required('کد مبدا را وارد کنید.')
-    .min(6, 'حداقل ۶ کاراکتر کد وارد کنید.'),
-  instructions: yup.string().max(500, 'حداکثر ۵۰۰ کاراکتر توضیح می‌توان وارد کرد.').optional(),
-});
+import { ValidationDictionary } from '@/lib/i18n/dictionaries';
+import { LanguageSlug } from '@/lib/types/translator';
 
-export type TranslationFormSchema = yup.InferType<typeof translationFormSchema>;
+export interface TranslationFormSchema {
+  sourceLanguage: LanguageSlug;
+  targetLanguage: Exclude<LanguageSlug, 'auto'>;
+  sourceCode: string;
+  instructions?: string;
+}
+
+export const buildTranslationFormSchema = (messages: ValidationDictionary) =>
+  yup.object({
+    sourceLanguage: yup.string().required(messages.sourceRequired),
+    targetLanguage: yup
+      .string()
+      .required(messages.targetRequired)
+      .notOneOf([yup.ref('sourceLanguage')], messages.sameLanguage),
+    sourceCode: yup
+      .string()
+      .required(messages.codeRequired)
+      .min(6, messages.codeMin),
+    instructions: yup.string().max(500, messages.instructionsMax).optional(),
+  });

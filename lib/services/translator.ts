@@ -3,7 +3,9 @@ import {
   TranslationJobInput,
   TranslationResult,
   TranslatorClient,
+  TranslatorError,
 } from '@/lib/types/translator';
+import { sanitizeCodeFence } from '@/lib/utils/text';
 
 interface GroqTranslatorConfig {
   model: string;
@@ -55,13 +57,11 @@ export class GroqTranslator implements TranslatorClient {
 
   async translate(payload: TranslationJobInput): Promise<TranslationResult> {
     if (!payload.sourceCode.trim().length) {
-      throw new Error('کد ورودی نباید خالی باشد.');
+      throw new TranslatorError('EMPTY_CODE');
     }
 
     if (!this.apiKey) {
-      throw new Error(
-        'کلید API سرویس Groq تنظیم نشده است. مقدار NEXT_PUBLIC_GROQ_API_KEY را در محیط خود قرار دهید.',
-      );
+      throw new TranslatorError('MISSING_API_KEY');
     }
 
     const prompt = buildTranslationPrompt(payload);
@@ -93,14 +93,15 @@ export class GroqTranslator implements TranslatorClient {
     const data = (await response.json()) as GroqChatCompletionResponse & GroqErrorResponse;
 
     if (!response.ok) {
-      const message = data?.error?.message ?? 'درخواست ترجمه با خطا مواجه شد.';
-      throw new Error(message);
+      const message = data?.error?.message ?? 'Request failed';
+      throw new TranslatorError('REMOTE_ERROR', message);
     }
 
-    const translatedCode = data?.choices?.[0]?.message?.content?.trim();
+    const rawOutput = data?.choices?.[0]?.message?.content ?? '';
+    const translatedCode = sanitizeCodeFence(rawOutput);
 
     if (!translatedCode) {
-      throw new Error('پاسخ معتبری از مدل دریافت نشد. لطفاً مجدداً تلاش کنید.');
+      throw new TranslatorError('MISSING_RESPONSE');
     }
 
     const createdAt = data.created ? new Date(data.created * 1000).toISOString() : new Date().toISOString();

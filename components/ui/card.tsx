@@ -1,13 +1,16 @@
 import { PropsWithChildren } from 'react';
 import clsx from 'clsx';
+import { TextDirection } from '@/lib/i18n/dictionaries';
 
 interface CardProps {
   className?: string;
+  dir?:TextDirection
 }
 
-export function Card({ children, className }: PropsWithChildren<CardProps>) {
+export function Card({ children, className, dir="ltr" }: PropsWithChildren<CardProps>) {
   return (
     <div
+    dir={dir}
       className={clsx(
         'rounded-2xl border border-border bg-surface-strong/80 backdrop-blur-sm shadow-lg shadow-black/20',
         className,

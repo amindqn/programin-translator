@@ -1,5 +1,6 @@
 @import 'tailwindcss';
-
+@import url('https://fonts.googleapis.com/css2?family=Beiruti:wght@200..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Beiruti:wght@200..900&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
 :root {
   color-scheme: dark;
   --background: #06070d;
@@ -19,8 +20,8 @@
   --color-surface-strong: var(--surface-strong);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans-latin: var(--font-plex-sans);
+  --font-sans-arabic: var(--font-plex-sans-arabic);
 }
 
 * {
@@ -34,8 +35,72 @@ body {
     radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.22), transparent 65%),
     var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   min-height: 100vh;
+  transition: background 400ms ease;
+}
+
+html[dir='rtl'] body {
+  text-align: right;
+}
+
+html[dir='rtl'] body * {
+  text-align: inherit;
+}
+
+html[dir='rtl'] body :where(
+    article,
+    aside,
+    div,
+    section,
+    header,
+    footer,
+    main,
+    nav,
+    p,
+    span,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    ul,
+    ol,
+    li,
+    label,
+    button,
+    input,
+    textarea,
+    select,
+    legend,
+    fieldset,
+    table,
+    th,
+    td
+  ) {
+  text-align: right;
+}
+
+html[dir='rtl'] body :where(code, pre, kbd, samp) {
+  text-align: left;
+  direction: ltr;
+}
+
+html[dir='rtl'] body .monaco-editor,
+html[dir='rtl'] body .monaco-editor * {
+  text-align: left !important;
+  direction: ltr !important;
+}
+
+body[data-script='latin'] {
+  font-family: var(--font-sans-latin), 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+body[data-script='arabic'] {
+  font-family: var(--font-sans-arabic), 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  letter-spacing: 0.01em;
 }
 
 main {
@@ -47,6 +112,9 @@ main {
   color: var(--foreground);
 }
 
-code, pre, textarea {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+code,
+pre,
+textarea {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
 }

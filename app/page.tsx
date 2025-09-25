@@ -3,6 +3,7 @@ import { TranslationForm } from '@/components/translator/translation-form';
 import { TranslatorHero } from '@/components/translator/hero';
 import { TranslationHistory } from '@/components/translator/translation-history';
 import { TranslationOutput } from '@/components/translator/translation-output';
+import { AppFooter } from '@/components/layout/app-footer';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
           </div>
           <TranslationOutput />
         </section>
+        <AppFooter />
       </div>
     </AppShell>
   );

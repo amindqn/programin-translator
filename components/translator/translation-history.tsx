@@ -1,23 +1,33 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { History, Trash2 } from 'lucide-react';
 import clsx from 'clsx';
+import { History, Trash2 } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useTranslationStore } from '@/hooks/use-translation-store';
 import { PROGRAMMING_LANGUAGES } from '@/lib/constants/languages';
-
-const formatter = new Intl.DateTimeFormat('fa-IR', {
-  dateStyle: 'short',
-  timeStyle: 'short',
-});
+import { useLocale } from '@/lib/i18n/locale-context';
 
 export function TranslationHistory() {
   const { history, activeTranslation, setActiveTranslation, clearHistory } = useTranslationStore();
+  const { dictionary, direction, locale } = useLocale();
   const [searchTerm, setSearchTerm] = useState('');
+
+  const formatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale === 'fa' ? 'fa-IR' : 'en-US', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+      }),
+    [locale],
+  );
+
+  const isRtl = direction === 'rtl';
+  const textAlignClass = isRtl ? 'text-end' : 'text-start';
+  const flexDirectionClass = isRtl ? 'flex-row-reverse' : 'flex-row';
 
   const filteredHistory = useMemo(() => {
     if (!searchTerm.trim()) return history;
@@ -30,67 +40,84 @@ export function TranslationHistory() {
 
   if (!history.length) {
     return (
-      <Card className="border-none bg-surface-soft/60 shadow-inner shadow-black/30">
-        <CardHeader className="text-right">
-          <CardTitle className="flex items-center justify-end gap-2 text-right text-base">
+      <Card dir={direction} className="border-none bg-surface-soft/60 shadow-inner shadow-black/30">
+        <CardHeader className={clsx(textAlignClass)}>
+          <CardTitle className={clsx('flex items-center gap-2 text-base', flexDirectionClass, textAlignClass)}>
             <History className="h-4 w-4 text-indigo-200" />
-            <span>تاریخچه ترجمه</span>
+            <span>{dictionary.history.title}</span>
           </CardTitle>
-          <p className="text-sm text-muted">پس از اولین ترجمه، تاریخچه و جستجو اینجا نمایش داده می‌شود.</p>
+          <p className="text-sm text-muted/80">{dictionary.history.emptyDescription}</p>
         </CardHeader>
       </Card>
     );
   }
 
   return (
-      <Card className="border-none bg-surface-soft/80 shadow-xl shadow-black/40">
-          <CardHeader className="flex flex-col gap-3 text-right">
-              <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="flex items-center gap-2 text-right text-base">
-                      <History className="h-4 w-4 text-indigo-200" />
-                      <span>تاریخچه ترجمه</span>
-                  </CardTitle>
-                  <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={clearHistory}
+    <Card dir={direction} className="border-none bg-surface-soft/80 shadow-2xl shadow-black/40">
+      <CardHeader className={clsx('flex flex-col gap-3', textAlignClass)}>
+        <div className={clsx('flex items-center gap-2 justify-between', flexDirectionClass)}>
+          <CardTitle className={clsx('flex items-center gap-2 text-base', flexDirectionClass, textAlignClass)}>
+            <History className="h-4 w-4 text-indigo-200" />
+            <span>{dictionary.history.title}</span>
+          </CardTitle>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={clearHistory}
+            className={clsx(isRtl && 'flex-row-reverse')}
+          >
+            <Trash2 className="h-4 w-4" />
+            <span>{dictionary.history.clearAction}</span>
+          </Button>
+        </div>
+        <Input
+          placeholder={dictionary.history.searchPlaceholder}
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          className={clsx(textAlignClass)}
+        />
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <ul
+          className={clsx(
+            'flex max-h-[360px] flex-col gap-2 overflow-y-auto text-sm',
+            isRtl ? 'pr-3 text-end' : 'pl-3 text-start',
+          )}
+        >
+          {filteredHistory.map((item) => {
+            const languageMeta = PROGRAMMING_LANGUAGES.find(
+              (language) => language.id === item.request.targetLanguage,
+            );
+            const isActive = item.id === activeTranslation?.id;
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={clsx(
+                    'flex w-full flex-col gap-2 rounded-xl border border-transparent bg-surface-strong/60 px-4 py-3 transition hover:border-indigo-400 hover:bg-surface-strong/80',
+                    isRtl ? 'items-end text-end' : 'items-start text-start',
+                    isActive && 'border-indigo-400 bg-surface-strong/90 text-foreground',
+                  )}
+                  onClick={() => setActiveTranslation(item.id)}
+                >
+                  <div
+                    className={clsx(
+                      'flex w-full items-center justify-between text-xs text-muted/80',
+                      flexDirectionClass,
+                    )}
                   >
-                      <Trash2 className="h-4 w-4" />
-                      <span>پاکسازی</span>
-                  </Button>
-              </div>
-              <Input
-                  placeholder="جستجو در میان تاریخچه..."
-                  value={searchTerm}
-                  onChange={(event) => setSearchTerm(event.target.value)}
-              />
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-              <ul className="flex max-h-[360px] flex-col gap-2 overflow-y-auto pr-3 text-right">
-                  {filteredHistory.map((item) => {
-                      const languageMeta = PROGRAMMING_LANGUAGES.find((language) => language.id === item.request.targetLanguage);
-                      const isActive = item.id === activeTranslation?.id;
-                      return (
-                          <li key={item.id}>
-                              <button
-                                  type="button"
-                                  className={clsx(
-                                      "flex w-full flex-col gap-1 rounded-xl border border-transparent bg-surface-strong/60 px-4 py-3 text-right transition hover:border-indigo-400 hover:bg-surface-strong/80",
-                                      isActive && "border-indigo-400 bg-surface-strong/90 text-foreground"
-                                  )}
-                                  onClick={() => setActiveTranslation(item.id)}
-                              >
-                                  <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                                      <span>{formatter.format(new Date(item.createdAt))}</span>
-                                      <span>{languageMeta?.label ?? item.request.targetLanguage}</span>
-                                  </div>
-                                  <p className="overflow-hidden text-ellipsis whitespace-nowrap text-sm text-foreground/90">{item.translatedCode}</p>
-                              </button>
-                          </li>
-                      );
-                  })}
-              </ul>
-          </CardContent>
-      </Card>
+                    <span>{formatter.format(new Date(item.createdAt))}</span>
+                    <span>{languageMeta?.label ?? item.request.targetLanguage}</span>
+                  </div>
+                  <p className="overflow-hidden text-ellipsis whitespace-nowrap text-foreground/90">
+                    {item.translatedCode}
+                  </p>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }

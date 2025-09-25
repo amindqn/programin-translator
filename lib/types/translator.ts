@@ -42,3 +42,20 @@ export interface TranslationResult {
 export interface TranslatorClient {
   translate(payload: TranslationJobInput): Promise<TranslationResult>;
 }
+
+export type TranslatorErrorCode =
+  | 'EMPTY_CODE'
+  | 'MISSING_API_KEY'
+  | 'MISSING_RESPONSE'
+  | 'REMOTE_ERROR';
+
+export class TranslatorError extends Error {
+  public readonly code: TranslatorErrorCode;
+
+  constructor(code: TranslatorErrorCode, message?: string) {
+    super(message ?? code);
+    this.name = 'TranslatorError';
+    this.code = code;
+    Object.setPrototypeOf(this, TranslatorError.prototype);
+  }
+}
