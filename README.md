@@ -1,81 +1,81 @@
 # Programin Translator
 
-ترنسلیتور حرفه‌ای کد که با Next.js 15 و React 19 توسعه داده شده و امکان تبدیل هوشمند کد بین زبان‌های مختلف برنامه‌نویسی را تنها با رابط کاربری فرانت‌اند فراهم می‌کند. این پروژه از API هوش مصنوعی Groq استفاده می‌کند و تاریخچه ترجمه‌ها را در مرورگر نگه می‌دارد.
+Programin Translator is a front-end only, AI-assisted code translation tool built with Next.js 15 and React 19. It uses the Groq API to convert snippets across multiple programming languages and stores recent translations locally for quick reference.
 
-## امکانات کلیدی
-- پشتیبانی از زبان‌هایی مانند Python، TypeScript، JavaScript، C، C++، C#، Go، Rust، Julia، Kotlin، Swift و ...
-- استفاده از Monaco Editor برای تجربه ویرایشگر حرفه‌ای با تشخیص سینتکس
-- مدیریت وضعیت ترکیبی با React Query (برای درخواست‌های AI) و Zustand (برای تاریخچه و تنظیمات)
-- فرم هوشمند با React Hook Form و Yup برای اعتبارسنجی و دستورالعمل‌های سفارشی
-- رابط کاربری مدرن با Tailwind CSS 4، تم تاریک، و انیمیشن‌های ملایم
-- ذخیره‌سازی حداکثر ۲۰ ترجمه اخیر در localStorage و امکان جستجو و دانلود خروجی
-- رابط کاربری دو زبانه (فارسی/English) با تشخیص راست‌به‌چپ و فونت‌های IBM Plex Sans / IBM Plex Sans Arabic
+## Key Features
+- Translate between Python, TypeScript, JavaScript, C, C++, C#, Go, Rust, Julia, Kotlin, Swift, and more
+- Monaco Editor integration for syntax highlighting and a professional editing experience
+- React Query for requests to the AI service and Zustand for history/preferences persistence
+- React Hook Form + Yup validation with locale-aware UI copy
+- Modern Tailwind CSS 4 surface design with responsive layout and light motion
+- Bilingual interface (English/Farsi) with automatic RTL alignment and IBM Plex fonts
 
-## شروع سریع
+## Getting Started
 
-### پیش‌نیازها
-- Node.js نسخه 18 یا جدیدتر
-- حساب کاربری در [Groq](https://console.groq.com/) برای دریافت کلید API رایگان
+### Prerequisites
+- Node.js 18+
+- A Groq account to obtain an API key (https://console.groq.com/)
 
-### نصب وابستگی‌ها
+### Install dependencies
 ```bash
 npm install
 ```
 
-### تنظیم متغیرهای محیطی
-یک فایل `.env.local` در ریشه پروژه بسازید و مقادیر را طبق نمونه زیر تکمیل کنید:
+### Environment setup
+Create a `.env.local` file in the project root (or `.env` for local development) with the following variables:
 
 ```bash
-NEXT_PUBLIC_GROQ_API_KEY=gsk_xxx_your_access_token
-NEXT_PUBLIC_GROQ_MODEL=llama-3.1-70b-versatile              # اختیاری؛ مدل پیش‌فرض همین مقدار است
-NEXT_PUBLIC_GROQ_API_BASE_URL=https://api.groq.com/openai/v1  # اختیاری
+NEXT_PUBLIC_GROQ_API_KEY=gsk_your_access_token
+NEXT_PUBLIC_GROQ_MODEL=llama-3.1-70b-versatile   # optional, defaults to this value
+NEXT_PUBLIC_GROQ_API_BASE_URL=https://api.groq.com/openai/v1  # optional
 ```
 
-> ⚠️ به دلیل عدم وجود بک‌اند، کلید API در مرورگر مصرف می‌شود. برای محیط‌های production توصیه می‌شود از پراکسی امن یا API Route محافظت‌شده استفاده کنید.
+> ⚠️ Because there is no backend proxy, the Groq API key is used directly in the browser. For production deployments, set up a secure server-side proxy or protected API Route to avoid exposing secrets.
 
-### اجرای محیط توسعه
+### Run the development server
 ```bash
 npm run dev
 ```
-سپس برنامه را در آدرس [http://localhost:3000](http://localhost:3000) باز کنید.
+Open http://localhost:3000 to see the app.
 
-## ساختار پروژه
+## Project Structure
 ```
 app/
-  layout.tsx          # تنظیمات ریشه، فونت‌ها و Providerهای سراسری
-  page.tsx            # صفحه اصلی و ترکیب اجزا
-  providers.tsx       # QueryClientProvider و اعلان‌ها
+  layout.tsx          # Root layout, fonts, providers
+  page.tsx            # Home page composition
+  providers.tsx       # QueryClientProvider + Toaster
 components/
-  layout/             # شِل و ساختار صفحه
-  translator/         # اجزای اصلی فرم، خروجی و تاریخچه ترجمه
-  ui/                 # اجزای پایه مثل Button، Card، Input
+  layout/             # Shell, header, footer, language switcher
+  translator/         # Form, output, history modules
+  ui/                 # Primitives (Button, Card, Input, etc.)
 hooks/
-  use-translation-store.ts  # مدیریت Zustand با تاریخچه و ترجیحات
+  use-translation-store.ts  # Zustand store with persistence
 lib/
-  constants/          # لیست زبان‌ها و متادیتا
-  services/           # کلاینت ترجمه هوش مصنوعی
-  types/              # تایپ‌های دامنه ترجمه
-  utils/              # ساخت Prompt و اعتبارسنجی فرم
+  constants/          # Supported languages metadata
+  i18n/               # Locale dictionaries and provider
+  services/           # Groq translator client
+  types/              # Domain types for translations
+  utils/              # Prompt builder, validation, helpers
 ```
 
-## الگوی پیاده‌سازی
-- **SOLID**: ماژول‌ها بر یک مسئولیت متمرکز هستند (Service ترجمه، Store وضعیت، کامپوننت‌های UI جداگانه)
-- **OOP**: پیاده‌سازی `GroqTranslator` به عنوان کلاس با Contract `TranslatorClient`
-- **Best Practices**: مدیریت خطا در سطح Mutation، Toast برای فیدبک فوری، و ذخیره‌سازی ایمن تاریخچه
+## Implementation Notes
+- **SOLID**: Responsibilities are isolated (service class, state store, UI primitives)
+- **OOP**: `GroqTranslator` implements the `TranslatorClient` contract
+- **Best Practices**: Mutation-level error handling, toast feedback, persistent history, and Monaco editor for accurate syntax rendering
 
-## شخصی‌سازی
-- برای افزودن زبان جدید، یک آبجکت جدید به `lib/constants/languages.ts` اضافه کنید.
-- برای افزودن زبان رابط جدید، محتوا را در `lib/i18n/dictionaries.ts` گسترش دهید.
-- برای تغییر مدل AI، مقدار `NEXT_PUBLIC_GROQ_MODEL` را به مدل دلخواه در Groq تنظیم کنید.
-- می‌توانید استایل‌ها و تم را در `app/globals.css` تغییر دهید.
+## Customization
+- Add new languages by extending `lib/constants/languages.ts`
+- Add new UI locales via `lib/i18n/dictionaries.ts`
+- Change the default Groq model by editing `NEXT_PUBLIC_GROQ_MODEL`
+- Adjust theme styles in `app/globals.css`
 
-## Script های مفید
+## Useful Scripts
 ```bash
-npm run dev     # اجرای محیط توسعه با Turbopack
-npm run build   # بیلد production
-npm run start   # اجرای سرور production
-npm run lint    # اجرای ESLint
+npm run dev     # Start development server (Turbopack)
+npm run build   # Production build
+npm run start   # Start production server
+npm run lint    # Run ESLint
 ```
 
-## مجوز
-این پروژه با هدف یادگیری و توسعه پروداکت آماده شده است. برای استفاده تجاری، لطفاً مدل هوش مصنوعی انتخابی خود را بررسی و قوانین آن را رعایت کنید.
+## License
+This project is provided for educational/product exploration purposes. Review the license and usage limits of the Groq model you plan to use before any commercial deployment.
