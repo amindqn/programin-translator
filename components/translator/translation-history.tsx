@@ -43,7 +43,7 @@ export function TranslationHistory() {
       <Card dir={direction} className="border-none bg-surface-soft/60 shadow-inner shadow-black/30">
         <CardHeader className={clsx(textAlignClass)}>
           <CardTitle className={clsx('flex items-center gap-2 text-base', flexDirectionClass, textAlignClass)}>
-            <History className="h-4 w-4 text-indigo-200" />
+            <History className="h-4 w-4 text-emerald-200" />
             <span>{dictionary.history.title}</span>
           </CardTitle>
           <p className="text-sm text-muted/80">{dictionary.history.emptyDescription}</p>
@@ -57,7 +57,7 @@ export function TranslationHistory() {
       <CardHeader className={clsx('flex flex-col gap-3', textAlignClass)}>
         <div className={clsx('flex items-center gap-2 justify-between', flexDirectionClass)}>
           <CardTitle className={clsx('flex items-center gap-2 text-base', flexDirectionClass, textAlignClass)}>
-            <History className="h-4 w-4 text-indigo-200" />
+            <History className="h-4 w-4 text-emerald-200" />
             <span>{dictionary.history.title}</span>
           </CardTitle>
           <Button
@@ -94,9 +94,9 @@ export function TranslationHistory() {
                 <button
                   type="button"
                   className={clsx(
-                    'flex w-full flex-col gap-2 rounded-xl border border-transparent bg-surface-strong/60 px-4 py-3 transition hover:border-indigo-400 hover:bg-surface-strong/80',
+                    'flex w-full flex-col gap-2 rounded-xl border border-transparent bg-surface-strong/60 px-4 py-3 transition hover:border-emerald-400/70 hover:bg-surface-strong/80',
                     isRtl ? 'items-end text-end' : 'items-start text-start',
-                    isActive && 'border-indigo-400 bg-surface-strong/90 text-foreground',
+                    isActive && 'border-emerald-400 bg-surface-strong/90 text-foreground',
                   )}
                   onClick={() => setActiveTranslation(item.id)}
                 >

@@ -15,11 +15,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 text-white shadow-sm hover:from-indigo-600 hover:via-purple-600 hover:to-blue-600 focus-visible:outline-indigo-500',
+    'bg-gradient-to-r from-emerald-400 via-cyan-500 to-sky-500 text-slate-950 shadow-sm hover:from-emerald-500 hover:via-cyan-500 hover:to-sky-400 focus-visible:outline-emerald-400',
   secondary:
-    'bg-surface-strong text-foreground border border-border hover:border-indigo-400/60 hover:text-indigo-200 focus-visible:outline-indigo-400',
+    'bg-surface-strong text-foreground border border-border hover:border-emerald-400/70 hover:text-emerald-200 focus-visible:outline-emerald-400',
   ghost:
-    'bg-transparent text-foreground hover:bg-surface-strong/60 focus-visible:outline-foreground/50',
+    'bg-transparent text-foreground hover:bg-surface-strong/50 focus-visible:outline-emerald-300',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

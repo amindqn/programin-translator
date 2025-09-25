@@ -21,7 +21,7 @@ export function TranslatorHero() {
       )}
     >
       <div className={clsx('flex items-center gap-2 text-xs text-muted', rowAlignment)}>
-        <Sparkles className="h-4 w-4 text-indigo-300" />
+        <Sparkles className="h-4 w-4 text-emerald-300" />
         <span>{hero.tagline}</span>
       </div>
       <div className="flex flex-col gap-4">

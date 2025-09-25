@@ -73,7 +73,7 @@ export function TranslationOutput() {
             isRtl ? 'items-end text-end' : 'items-center text-center',
           )}
         >
-          <Languages className="h-12 w-12 text-indigo-300" />
+          <Languages className="h-12 w-12 text-emerald-300" />
           <div className="flex flex-col gap-1">
             <h3 className="text-lg font-semibold text-foreground/80">{dictionary.output.emptyTitle}</h3>
             <p className="text-sm text-muted/90">{dictionary.output.emptyDescription}</p>
@@ -102,7 +102,7 @@ export function TranslationOutput() {
             isRtl ? 'items-end text-end' : 'items-start text-start',
           )}
         >
-          <span className="text-xs uppercase tracking-[0.3em] text-indigo-200">{subtitle}</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-emerald-200">{subtitle}</span>
           <span className="text-2xl font-semibold lg:text-3xl">{dictionary.output.title}</span>
         </CardTitle>
         <div

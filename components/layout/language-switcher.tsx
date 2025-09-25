@@ -16,16 +16,16 @@ export function LanguageSwitcher() {
 
   return (
     <label className={clsx('flex flex-col gap-2 text-xs font-medium text-muted', alignment)}>
-      <span className="text-[0.65rem] uppercase tracking-[0.35em] text-indigo-200">
+      <span className="text-[0.65rem] uppercase tracking-[0.35em] text-emerald-200">
         {dictionary.navigation.languageSwitcherLabel}
       </span>
       <div
         className={clsx(
-          'relative flex w-full max-w-[13rem] items-center overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-sky-500/15 px-3  text-sm text-foreground shadow-lg shadow-black/20 backdrop-blur-xl transition focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/40',
+          'relative flex w-full max-w-[13rem] items-center overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-r from-emerald-400/15 via-cyan-400/10 to-sky-400/15 px-3 py-2.5 text-sm text-foreground shadow-lg shadow-black/20 backdrop-blur-xl transition focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/40',
           direction === 'rtl' ? 'pl-4 pr-3' : 'pl-3 pr-4',
         )}
       >
-        <Globe2 className={clsx('absolute h-4 w-4 text-indigo-200', leadingIconClass)} />
+        <Globe2 className={clsx('absolute h-4 w-4 text-emerald-200', leadingIconClass)} />
         <select
           dir={direction}
           value={locale}
@@ -41,7 +41,7 @@ export function LanguageSwitcher() {
             </option>
           ))}
         </select>
-        <ChevronDown className={clsx('pointer-events-none absolute h-4 w-4 text-indigo-200', trailingIconClass)} />
+        <ChevronDown className={clsx('pointer-events-none absolute h-4 w-4 text-emerald-200', trailingIconClass)} />
       </div>
     </label>
   );

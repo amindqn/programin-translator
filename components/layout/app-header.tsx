@@ -21,7 +21,7 @@ export function AppHeader() {
         )}
       >
         <div className="flex flex-col gap-1">
-          <span className="text-xs uppercase tracking-[0.4em] text-indigo-200">
+          <span className="text-xs uppercase tracking-[0.4em] text-emerald-200">
             {dictionary.navigation.productName}
           </span>
           <p className="text-sm text-muted/90">{dictionary.navigation.description}</p>

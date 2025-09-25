@@ -12,7 +12,7 @@ export function Badge({ children, className, variant = 'default' }: PropsWithChi
       className={clsx(
         'inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium',
         variant === 'default'
-          ? 'border-transparent bg-indigo-500/20 text-indigo-200'
+          ? 'border-transparent bg-emerald-500/20 text-emerald-200'
           : 'border-border text-muted',
         className,
       )}

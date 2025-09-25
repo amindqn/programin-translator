@@ -141,13 +141,13 @@ export function TranslationForm() {
             textAlignClass,
           )}
         >
-          <span className="text-sm font-medium text-indigo-200">{formCopy.badge}</span>
+          <span className="text-sm font-medium text-emerald-200">{formCopy.badge}</span>
           <span className="text-2xl font-semibold sm:text-3xl">{formCopy.title}</span>
         </CardTitle>
         <div
           className={clsx('flex items-center gap-2 text-xs text-muted', flexDirectionClass, textAlignClass, justifyStartClass)}
         >
-          <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
+          <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
           <span>{formCopy.description}</span>
         </div>
       </CardHeader>
@@ -209,7 +209,7 @@ export function TranslationForm() {
           <div
             className={clsx('flex flex-wrap items-center gap-2', flexDirectionClass, justifyStartClass)}
           >
-            <History className="h-4 w-4 text-indigo-300" />
+            <History className="h-4 w-4 text-emerald-300" />
             <span>{formCopy.historyHint}</span>
           </div>
           <Button
