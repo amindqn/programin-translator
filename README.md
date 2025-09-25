@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Programin Translator
 
-## Getting Started
+ترنسلیتور حرفه‌ای کد که با Next.js 15 و React 19 توسعه داده شده و امکان تبدیل هوشمند کد بین زبان‌های مختلف برنامه‌نویسی را تنها با رابط کاربری فرانت‌اند فراهم می‌کند. این پروژه از API هوش مصنوعی Groq استفاده می‌کند و تاریخچه ترجمه‌ها را در مرورگر نگه می‌دارد.
 
-First, run the development server:
+## امکانات کلیدی
+- پشتیبانی از زبان‌هایی مانند Python، TypeScript، JavaScript، C، C++، C#، Go، Rust، Julia، Kotlin، Swift و ...
+- استفاده از Monaco Editor برای تجربه ویرایشگر حرفه‌ای با تشخیص سینتکس
+- مدیریت وضعیت ترکیبی با React Query (برای درخواست‌های AI) و Zustand (برای تاریخچه و تنظیمات)
+- فرم هوشمند با React Hook Form و Yup برای اعتبارسنجی و دستورالعمل‌های سفارشی
+- رابط کاربری مدرن با Tailwind CSS 4، تم تاریک، و انیمیشن‌های ملایم
+- ذخیره‌سازی حداکثر ۲۰ ترجمه اخیر در localStorage و امکان جستجو و دانلود خروجی
 
+## شروع سریع
+
+### پیش‌نیازها
+- Node.js نسخه 18 یا جدیدتر
+- حساب کاربری در [Groq](https://console.groq.com/) برای دریافت کلید API رایگان
+
+### نصب وابستگی‌ها
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### تنظیم متغیرهای محیطی
+یک فایل `.env.local` در ریشه پروژه بسازید و مقادیر را طبق نمونه زیر تکمیل کنید:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_GROQ_API_KEY=gsk_xxx_your_access_token
+NEXT_PUBLIC_GROQ_MODEL=llama-3.1-70b-versatile              # اختیاری؛ مدل پیش‌فرض همین مقدار است
+NEXT_PUBLIC_GROQ_API_BASE_URL=https://api.groq.com/openai/v1  # اختیاری
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> ⚠️ به دلیل عدم وجود بک‌اند، کلید API در مرورگر مصرف می‌شود. برای محیط‌های production توصیه می‌شود از پراکسی امن یا API Route محافظت‌شده استفاده کنید.
 
-## Learn More
+### اجرای محیط توسعه
+```bash
+npm run dev
+```
+سپس برنامه را در آدرس [http://localhost:3000](http://localhost:3000) باز کنید.
 
-To learn more about Next.js, take a look at the following resources:
+## ساختار پروژه
+```
+app/
+  layout.tsx          # تنظیمات ریشه، فونت‌ها و Providerهای سراسری
+  page.tsx            # صفحه اصلی و ترکیب اجزا
+  providers.tsx       # QueryClientProvider و اعلان‌ها
+components/
+  layout/             # شِل و ساختار صفحه
+  translator/         # اجزای اصلی فرم، خروجی و تاریخچه ترجمه
+  ui/                 # اجزای پایه مثل Button، Card، Input
+hooks/
+  use-translation-store.ts  # مدیریت Zustand با تاریخچه و ترجیحات
+lib/
+  constants/          # لیست زبان‌ها و متادیتا
+  services/           # کلاینت ترجمه هوش مصنوعی
+  types/              # تایپ‌های دامنه ترجمه
+  utils/              # ساخت Prompt و اعتبارسنجی فرم
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## الگوی پیاده‌سازی
+- **SOLID**: ماژول‌ها بر یک مسئولیت متمرکز هستند (Service ترجمه، Store وضعیت، کامپوننت‌های UI جداگانه)
+- **OOP**: پیاده‌سازی `GroqTranslator` به عنوان کلاس با Contract `TranslatorClient`
+- **Best Practices**: مدیریت خطا در سطح Mutation، Toast برای فیدبک فوری، و ذخیره‌سازی ایمن تاریخچه
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## شخصی‌سازی
+- برای افزودن زبان جدید، یک آبجکت جدید به `lib/constants/languages.ts` اضافه کنید.
+- برای تغییر مدل AI، مقدار `NEXT_PUBLIC_GROQ_MODEL` را به مدل دلخواه در Groq تنظیم کنید.
+- می‌توانید استایل‌ها و تم را در `app/globals.css` تغییر دهید.
 
-## Deploy on Vercel
+## Script های مفید
+```bash
+npm run dev     # اجرای محیط توسعه با Turbopack
+npm run build   # بیلد production
+npm run start   # اجرای سرور production
+npm run lint    # اجرای ESLint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## مجوز
+این پروژه با هدف یادگیری و توسعه پروداکت آماده شده است. برای استفاده تجاری، لطفاً مدل هوش مصنوعی انتخابی خود را بررسی و قوانین آن را رعایت کنید.
